@@ -1047,6 +1047,286 @@ a:focus-visible {
     }
 }
 
+/* Experience timeline */
+.timeline {
+    position: relative;
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+}
+
+.timeline::before {
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 0.4rem;
+    width: 2px;
+    background: linear-gradient(var(--accent), var(--border));
+    content: "";
+}
+
+.timeline-item {
+    position: relative;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: var(--surface-raised);
+    box-shadow: 0 8px 24px rgb(25 27 25 / 4%);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.timeline-item::before {
+    position: absolute;
+    top: 1.75rem;
+    left: calc(-1.75rem + 0.05rem);
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--background);
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    content: "";
+}
+
+.timeline-item:hover {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+    box-shadow: 0 16px 36px rgb(25 27 25 / 8%);
+    transform: translateY(-2px);
+}
+
+.timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.timeline-meta span:first-child {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.timeline-item h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+}
+
+.timeline-org {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.timeline-item ul {
+    margin: 0.85rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.timeline-item li + li {
+    margin-top: 0.35rem;
+}
+
+.timeline-item li::marker {
+    color: var(--accent);
+}
+
+/* Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.skill-group,
+.education-card {
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: var(--surface-raised);
+    transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.skill-group:hover {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+    transform: translateY(-2px);
+}
+
+.skill-group h3 {
+    margin: 0 0 0.85rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.chip-list li,
+.tag-list li {
+    padding: 0.22rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.76rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.education-card {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 1rem;
+}
+
+.education-card .eyebrow {
+    margin: 0;
+    font-size: 0.68rem;
+}
+
+.education-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.education-card p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Project cards */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: var(--surface-raised);
+    box-shadow: 0 8px 24px rgb(25 27 25 / 4%);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.project-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--border));
+    box-shadow: 0 16px 36px rgb(25 27 25 / 8%);
+    transform: translateY(-3px);
+}
+
+.project-card time {
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.project-card h3 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.05rem;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+}
+
+.project-card p {
+    margin: 0 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 1rem;
+}
+
+.tag-list li {
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+.project-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.project-links a {
+    text-decoration: none;
+}
+
+.project-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+:root[data-theme="dark"] .timeline-item:hover,
+:root[data-theme="dark"] .project-card:hover,
+:root[data-theme="dark"] .skill-group:hover {
+    border-color: #596477;
+    box-shadow: 0 16px 36px rgb(0 0 0 / 22%);
+}
+
+@media (max-width: 850px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 1.25rem;
+    }
+
+    .timeline::before {
+        left: 0.2rem;
+    }
+
+    .timeline-item {
+        padding: 1.2rem;
+    }
+
+    .timeline-item::before {
+        left: calc(-1.25rem - 0.12rem);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

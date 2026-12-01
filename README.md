@@ -1,5 +1,5 @@
 # rudratalur.github.io
 
-A Personel Portfolio buitl with HTML & CSS to showcase my skills and Projects.
+Personal portfolio of Rudraswamy K — Network Engineer (enterprise NetOps, routing & switching, SD-WAN, and network automation). Built with HTML, CSS, and vanilla JavaScript, with light/dark themes.
 
-Visit Portfolio here : https://rudratalur.github.io/
+Visit: https://rudratalur.github.io/
